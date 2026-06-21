@@ -311,7 +311,7 @@ function showView(view) {
   document.getElementById('leaderView').style.display = view === 'leader' ? 'block' : 'none';
   document.getElementById('familyView').style.display = view === 'family' ? 'block' : 'none';
   document.getElementById('headerTitle').textContent =
-    view === 'leader' ? 'Walk the Zone — Leader' : 'Walk the Zone';
+    view === 'leader' ? 'DTES Walk the Zone — Leader' : 'DTES Walk the Zone';
 
   if (view === 'family') {
     setTimeout(initFamilyMap, 50);
@@ -555,7 +555,7 @@ function clearRouteDisplay() {
   routePoints = null;
   routeCum = null;
   if (routeLayer) { map.removeLayer(routeLayer); routeLayer = null; }
-  showBanner("No route has been uploaded yet today.");
+  showBanner("No route has started yet today.");
   if (!noRouteViewReset) {
     map.setView([30.5385887, -84.2242569], 15);
     noRouteViewReset = true;
