@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Walk the Zone — Live Tracker</title>
+<title>DTES Walk the Zone — Live Tracker</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css" />
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
 <style>
@@ -133,7 +133,7 @@
 <body>
 
 <div class="header">
-  <h1 id="headerTitle">Walk the Zone</h1>
+  <h1 id="headerTitle">DTES Walk the Zone</h1>
 </div>
 
 <div id="pinGate" class="role-select" style="display:none;">
@@ -504,6 +504,7 @@ document.getElementById('resetBtn').onclick = async () => {
 let routeData = null;
 let routePoints = null;
 let routeCum = null;
+let noRouteViewReset = false;
 
 function initFamilyMap() {
   if (!map) {
@@ -550,13 +551,15 @@ async function refreshFamilyData() {
 }
 
 function clearRouteDisplay() {
-  if (routeData === null) return; // already cleared, avoid repeatedly resetting the view
   routeData = null;
   routePoints = null;
   routeCum = null;
   if (routeLayer) { map.removeLayer(routeLayer); routeLayer = null; }
-  map.setView([30.5385887, -84.2242569], 15);
-  showBanner("No route has been started yet today.");
+  showBanner("No route has been uploaded yet today.");
+  if (!noRouteViewReset) {
+    map.setView([30.5385887, -84.2242569], 15);
+    noRouteViewReset = true;
+  }
 }
 
 function clearLiveMarker() {
@@ -579,6 +582,7 @@ function hideBanner() {
 }
 
 function drawRoute() {
+ noRouteViewReset = false;
   if (routeLayer) map.removeLayer(routeLayer);
   routeLayer = L.polyline(routePoints, { color: '#1f4d3a', weight: 5, opacity: 0.85 }).addTo(map);
   routeLayer.on('click', onRouteClick);
